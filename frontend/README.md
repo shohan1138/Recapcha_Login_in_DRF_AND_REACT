@@ -1,16 +1,72 @@
-# React + Vite
+# Frontend — React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The React frontend for the Animal CAPTCHA authentication system.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Pages
 
-## React Compiler
+| Route | File | Description |
+|-------|------|-------------|
+| `/register` | `Register.jsx` | Sign up form with name, email, password |
+| `/verify-otp` | `VerifyOTP.jsx` | Enter 6-digit code from email |
+| `/login` | `Login.jsx` | Email + password form |
+| `/captcha` | `Captcha.jsx` | Animal image + answer input + timer |
+| `/home` | `Home.jsx` | Protected page shown after full login |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Folder structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+src/
+├── api/
+│   └── axios.js          ← Axios instance with base URL + JWT header
+├── context/
+│   └── AuthContext.jsx   ← Global login state, login/logout functions
+├── components/
+│   └── ProtectedRoute.jsx ← Redirects to /login if not authenticated
+├── pages/
+│   ├── Register.jsx
+│   ├── VerifyOTP.jsx
+│   ├── Login.jsx
+│   ├── Captcha.jsx
+│   └── Home.jsx
+├── App.jsx               ← Route definitions
+├── main.jsx              ← React entry point
+└── index.css             ← All global styles
+```
+
+---
+
+## Setup
+
+```bash
+npm install
+npm run dev
+```
+
+Runs on [http://localhost:5173](http://localhost:5173)
+
+Make sure the Django backend is running on `http://localhost:8000` first.
+
+---
+
+## Dependencies
+
+| Package | Purpose |
+|---------|---------|
+| `react-router-dom` | Page routing |
+| `axios` | HTTP requests to the DRF backend |
+
+---
+
+## Environment
+
+The backend URL is set in `src/api/axios.js`:
+
+```js
+baseURL: 'http://localhost:8000/api'
+```
+
+Change this when deploying to production.
