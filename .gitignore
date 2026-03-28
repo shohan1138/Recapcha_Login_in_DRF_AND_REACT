@@ -1,0 +1,49 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Django media uploads (animal images etc.)
+backend/media/
+
+# Django database
+backend/db.sqlite3
+
+# React
+frontend/node_modules/
+frontend/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+```
+
+---
+
+## Step 2 — So where do images live in production?
+
+You have two options:
+
+**Option A — Simple (for now):** Re-upload images manually via Django admin after deploying. Since you only have a few animal images, this is the easiest approach.
+
+**Option B — Proper way:** Use **Cloudinary** or **AWS S3** to store images in the cloud. Then the image URLs work everywhere automatically.
+
+For now Option A is totally fine for an internship project.
+
+---
+
+## Step 3 — Your Git structure will look like this:
+```
+recapcha/
+├── .gitignore          ← blocks media, venv, node_modules
+├── backend/
+│   ├── accounts/
+│   ├── config/
+│   ├── manage.py
+│   └── requirements.txt
+└── frontend/
+    ├── src/
+    ├── package.json
+    └── index.html
